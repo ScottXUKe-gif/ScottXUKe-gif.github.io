@@ -74,4 +74,4 @@
       method: Representation geometry in language models
       problem: In some small transformers, token embeddings concentrate in a narrow cone. Distillation from larger models does not reliably correct this behavior.
       insight: We add a loss that encourages token embeddings to spread out during training. This changes the geometry of the representation without increasing the model’s parameter count.
-      test: The study reports gains across ten benchmarks.
+      test: With dispersion loss, GPT-2’s average score across ten benchmarks rose from 34.95 to 35.61 in mid-training.

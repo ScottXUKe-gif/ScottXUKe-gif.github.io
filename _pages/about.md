@@ -28,7 +28,7 @@ permalink: /
       <h2>Research perspective</h2>
       <p class="lead">I study what enables models to generalize beyond their training data. Across language and dynamical systems, I explore how the structure of a model and the way we train it shape what it learns.</p>
       <p>I studied mathematics and biostatistics before starting my PhD in Computer Science at Yale. My advisors are <a href="https://medicine.yale.edu/profile/mark-gerstein/">Mark Gerstein</a>, Albert L. Williams Professor of Biomedical Informatics, and <a href="https://engineering.yale.edu/academic-study/departments/computer-science/people/smita-krishnaswamy">Smita Krishnaswamy</a>, Professor of Computer Science and Genetics.</p>
-      <p>In small language models, we found that token embeddings can crowd into a narrow region. In our <a href="https://proceedings.mlr.press/v306/liu26dy.html">ICML 2026 paper</a>, we introduced a loss that spreads them apart. It improved performance across ten benchmarks without adding parameters.</p>
+      <p>In small language models, we found that token embeddings can crowd into a narrow region. In our <a href="https://proceedings.mlr.press/v306/liu26dy.html">ICML 2026 paper</a>, we introduced a loss that spreads them apart. For GPT-2, it improved the average score across ten benchmarks without adding parameters.</p>
       <p>In dynamical systems, two states can look nearly identical yet lie far apart along a trajectory. With <a href="{{ '/research/' | relative_url }}#geosinkhorn">GeoSinkhorn Flow</a>, we learn distances from a graph of observed states and use them to infer transitions between snapshots.</p>
       <p class="meta">I also contribute to two research collaborations: the NIH’s <a href="https://www.genome.gov/Funded-Programs-Projects/Developmental-Genotype-Tissue-Expression">dGTEx</a> consortium and <a href="https://www.cancergrandchallenges.org/rewire-can">REWIRE-CAN</a>, a Cancer Grand Challenges team spanning eight institutions in three countries.</p>
   </div>
@@ -48,6 +48,9 @@ permalink: /
 </section>
 <section>
   <div class="section-head"><h2>Selected publications</h2><a href="{{ '/publications/' | relative_url }}">All publications <i class="symbol onward" aria-hidden="true"></i></a></div>
-  {% bibliography --group_by none --query @*[selected=true]* %}
+  {% bibliography --group_by none --query @*[featuredorder=1] %}
+  {% bibliography --group_by none --query @*[featuredorder=2] %}
+  {% bibliography --group_by none --query @*[featuredorder=3] %}
+  {% bibliography --group_by none --query @*[featuredorder=4] %}
 </section>
 {% include collaborations.liquid %}

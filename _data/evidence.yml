@@ -1,0 +1,48 @@
+# PDF page numbers refer to the versions linked in authorship.yml.
+liu2026dispersion:
+  file: dispersion.png
+  figure: 7
+  page: 7
+  alt: Layer-wise cosine similarity during standard mid-training and training with dispersion loss
+  result: "GPT-2 averaged 35.61 ± 0.12 across ten benchmarks with dispersion loss during mid-training, versus 34.95 ± 0.11 with the standard objective."
+  reference: Table 2
+  result_page: 8
+xu2026geosinkhorn:
+  file: geosinkhorn.png
+  figure: 2
+  page: 8
+  alt: Ground-truth and learned geometry on a Swiss roll, saddle and torus
+  result: "On the synthetic Swiss roll, learned distances tracked geodesic distances more closely than raw Euclidean distances did (Spearman ρ = 0.881 vs. 0.474)."
+  reference: Fig. 2d
+  result_page: 8
+rocha2025staged:
+  file: staged.png
+  figure: 5
+  page: 7
+  alt: Simulated and predicted expression trajectories for four genes over time
+  result: "STAGED recovered out-of-phase oscillations in a simulation of seven interacting cells across two cell types, each with a six-gene network."
+  reference: Fig. 5
+  result_page: 7
+liu2025imageflownet:
+  file: imageflownet.png
+  figure: 2
+  page: 3
+  alt: ImageFlowNet encoder, multiscale dynamics and decoder for forecasting follow-up scans
+  result: "Across all retinal cases, ImageFlowNet SDE++ achieved a mean absolute error of 0.115 ± 0.004, compared with 0.122 ± 0.004 for T-Diffusion."
+  reference: Table 1 · arXiv v6
+  result_page: 8
+borsari2025chronode:
+  file: chronode.jpg
+  figure: 1
+  alt: How a logistic curve describes the timing and rate of a change in gene expression
+  result: "In the developing mouse brain, an average of 87% of gene expression trajectories fit a monotonic logistic curve."
+  reference: Results · monotonic fits
+  result_fragment: Sec4
+sun2026mioflow2:
+  file: mioflow.png
+  figure: 3
+  page: 17
+  alt: Trajectory reconstructions on synthetic trifurcating and S-shaped datasets
+  result: "On held-out samples from the synthetic S-shaped dataset, mean trajectory reconstruction error was 0.082 for MIOFlow 2.0 and 0.118 for OT-CFM."
+  reference: Table 1 · arXiv v2
+  result_page: 17

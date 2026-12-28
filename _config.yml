@@ -361,6 +361,7 @@ filtered_bibtex_keywords:
     summary,
     topic,
     selected,
+    featuredorder,
     slides,
     supp,
     video,

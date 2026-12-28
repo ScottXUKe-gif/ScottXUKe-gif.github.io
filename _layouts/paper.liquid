@@ -4,6 +4,8 @@
   {% assign project = field.projects | where: 'paper', entry.key | first %}
   {% if project %}{% assign topic = field %}{% break %}{% endif %}
 {% endfor %}
+{% assign evidence = site.data.evidence[entry.key] %}
+{% assign credit = site.data.authorship[entry.key] %}
 <article class="row paper" id="{{ entry.key }}" data-topic="{{ topic.id }}">
   <div class="paper-venue">
     {% assign announcement = site.news | where: 'paper', entry.key | first %}
@@ -14,10 +16,10 @@
     <h3{% if announcement.mark and entry.abbr != 'ICASSP' and entry.abbr != 'Preprint' %} class="venue-name"{% endif %}>{{ entry.abbr }}</h3><span class="paper-year">{{ entry.year }}</span>
     {% if project %}<a class="topic" href="{{ '/research/' | relative_url }}#{{ project.id }}">{{ topic.name }}</a>{% endif %}
     {% if page.url == '/publications/' %}</div>{% endif %}
+    {% if page.url == '/' and evidence %}{% include paper-figure.liquid %}{% endif %}
   </div>
   <div>
     <h4><a href="{% if entry.html %}{{ entry.html }}{% else %}https://arxiv.org/abs/{{ entry.arxiv }}{% endif %}">{{ entry.title }}</a></h4>
-    {% assign credit = site.data.authorship[entry.key] %}
     <p class="authors">
       {% for author in entry.author_array %}
         {%- assign name = author.first | append: ' ' | append: author.last -%}
@@ -29,11 +31,17 @@
     {% if credit %}
       <small class="author-credit">* <a href="{{ credit.source }}">{{ credit.label | default: 'Equal contribution' }}</a>{% if credit.note %}. {{ credit.note }}{% endif %}</small>
     {% endif %}
+    {% if evidence %}
+      <div class="paper-result">
+        {% if page.url == '/publications/' %}{% include paper-figure.liquid %}{% endif %}
+        <p>{{ evidence.result }} <a href="{{ credit.source }}#{% if evidence.result_page %}page={{ evidence.result_page }}{% else %}{{ evidence.result_fragment }}{% endif %}">{{ evidence.reference }}</a></p>
+      </div>
+    {% endif %}
     {% if page.url == '/publications/' %}
       {% if entry.publisher == 'PMLR' and entry.html %}
         <small><a href="{{ entry.html }}">PMLR, Vol. {{ entry.volume }}</a>{% if entry.arxiv %} · <a href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv</a>{% endif %}</small>
       {% endif %}
-      {% if project %}<p class="finding">{{ project.insight }}</p>{% endif %}
+      {% if project %}<a class="method-link" href="{{ '/research/' | relative_url }}#{{ project.id }}">Method <i class="symbol onward" aria-hidden="true"></i></a>{% endif %}
       <details><summary>BibTeX</summary><pre>{{ entry.bibtex | hideCustomBibtex | escape }}</pre></details>
     {% endif %}
   </div>

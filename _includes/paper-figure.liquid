@@ -1,0 +1,6 @@
+<figure class="paper-figure">
+  <a class="open-figure" href="{{ '/assets/img/figures/' | append: evidence.file | relative_url }}" aria-label="Enlarge figure {{ evidence.figure }} from {{ project.name }}">
+    <img loading="lazy" src="{{ '/assets/img/figures/' | append: evidence.file | relative_url }}" alt="{{ evidence.alt }}">
+  </a>
+  <figcaption><a href="{{ credit.source }}#{% if evidence.page %}page={{ evidence.page }}{% else %}Fig{{ evidence.figure }}{% endif %}">{{ project.name }} · Fig. {{ evidence.figure }}</a></figcaption>
+</figure>
