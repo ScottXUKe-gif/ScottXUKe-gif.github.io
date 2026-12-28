@@ -1,4 +1,39 @@
 $(document).ready(function () {
+  // Preserve a useful paper link when a remote figure cannot be loaded.
+  document.querySelectorAll("[data-paper-image]").forEach((image) => {
+    const showFallback = () => image.closest(".paper-visual").classList.add("is-unavailable");
+    image.addEventListener("error", showFallback, { once: true });
+    if (image.complete && image.naturalWidth === 0) showFallback();
+  });
+
+  // Close the mobile menu before moving to a section beneath the fixed header.
+  $("#navbarNav .nav-link").on("click", function (event) {
+    const menu = $("#navbarNav");
+    if (!menu.hasClass("show")) return;
+    const destination = new URL(this.href, window.location.href);
+    if (destination.pathname === window.location.pathname && destination.hash) {
+      const target = document.getElementById(decodeURIComponent(destination.hash.slice(1)));
+      if (target) {
+        event.preventDefault();
+        menu.one("hidden.bs.collapse", () => {
+          history.replaceState(null, "", destination.hash);
+          target.scrollIntoView();
+        });
+      }
+    }
+    menu.collapse("hide");
+  });
+
+  // Make citation and abstract controls reachable and operable by keyboard.
+  $(".publications .links a[role='button']:not([href])")
+    .attr("tabindex", "0")
+    .on("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        $(this).trigger("click");
+      }
+    });
+
   // add toggle functionality to abstract, award and bibtex buttons
   $("a.abstract").click(function () {
     $(this).parent().parent().find(".abstract.hidden").toggleClass("open");
@@ -37,7 +72,7 @@ $(document).ready(function () {
   cssLink.rel = "stylesheet";
   cssLink.type = "text/css";
 
-  let jupyterTheme = determineComputedTheme();
+  const jupyterTheme = document.documentElement.dataset.theme || "light";
 
   $(".jupyter-notebook-iframe-container iframe").each(function () {
     $(this).contents().find("head").append(cssLink);

@@ -4,7 +4,7 @@ paper: xu2026geosinkhorn
 mark: biorxiv.png
 headline: GeoSinkhorn Flow
 kind: Preprint
-date: 2026-10-01
+date: 2026-10-22
 inline: true
 related_posts: false
 ---
