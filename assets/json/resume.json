@@ -1,12 +1,10 @@
 {
   "basics": {
     "name": "Ke Xu",
-    "label": "PhD Student",
+    "label": "PhD Student in Computer Science, Yale University",
     "image": "",
-    "email": "k.xu@yale.edu",
-    "phone": "",
-    "url": "https://scottxuke-gif.github.io/",
-    "summary": "PhD student in Computer Science at Yale University, working on machine learning for sequential and dynamical data with applications in computational biology.",
+    "url": "https://kexu.org/",
+    "summary": "I develop statistical and machine learning methods for predicting biological change from sparse, irregular or unpaired observations. My work combines training in mathematics and biostatistics with model development in genomics, microbial ecology and medical imaging.",
     "location": {
       "city": "New Haven",
       "countryCode": "US",
@@ -25,6 +23,7 @@
       "location": "New Haven, CT",
       "area": "Computer Science",
       "studyType": "PhD",
+      "mark": "yale-cs",
       "startDate": "2024",
       "endDate": "Present",
       "score": "",
@@ -35,14 +34,16 @@
       "location": "New Haven, CT",
       "area": "Biostatistics",
       "studyType": "Master of Public Health",
+      "mark": "ysph.svg",
       "startDate": "2022",
       "endDate": "2024"
     },
     {
-      "institution": "University of Wisconsin--Madison",
+      "institution": "University of Wisconsin–Madison",
       "location": "Madison, WI",
       "area": "Mathematics",
       "studyType": "Bachelor of Science",
+      "mark": "uw.svg",
       "startDate": "2020",
       "endDate": "2022",
       "score": "Dean's List, 2020--2022"
@@ -51,38 +52,42 @@
   "work": [
     {
       "name": "Krishnaswamy Lab, Yale University",
+      "mark": "krishnaswamy",
       "position": "Graduate Research Assistant",
       "url": "https://krishnaswamylab.org/",
       "startDate": "2024-04",
       "endDate": "",
       "summary": "Advisor: Prof. Smita Krishnaswamy",
       "highlights": [
-        "ImageFlowNet: Neural ODE/SDE-based model for forecasting disease progression trajectories from longitudinal medical images (ICASSP 2025, co-first author)",
-        "STAGED: Multi-agent neural network for modeling cellular interaction dynamics via message passing on learned communication graphs (MLCB 2025, co-first author)"
+        "Led development of CellEvo, a transformer for predicting cell-state trajectories from single-cell gene expression data.",
+        "Co-developed GeoSinkhorn Flow to model responses to perturbations from unpaired cell populations. We tested generalization by holding out drug combinations and intermediate time points in separate studies.",
+        "Modeled disease progression from irregularly spaced scans in ImageFlowNet (ICASSP 2025) and learned cell communication patterns with graph neural networks in STAGED (MLCB 2025)."
       ]
     },
     {
       "name": "Gerstein Lab, Yale University",
+      "mark": "gerstein",
       "position": "Graduate Research Assistant",
       "url": "https://www.gersteinlab.org/",
       "startDate": "2022-06",
       "endDate": "",
       "summary": "Advisor: Prof. Mark Gerstein",
       "highlights": [
-        "ChronODE: ODE-based framework for modeling multi-omic time series across species and developmental stages (Nature Communications 2025)",
-        "WasteWatcher: Unsupervised temporal clustering of longitudinal wastewater microbiome data using EM with B-spline basis functions",
-        "transferQTL: Computational toolkit for tissue-specific eQTL regulatory mechanisms using GTEx data"
+        "Developed complementary models for WasteWatcher: spline-based clustering to identify microbes with similar trajectories and BioFlow to forecast changes in community composition.",
+        "Contributed to chronODE (Nature Communications, 2025) and applied its parametric curve fits to dGTEx to compare the timing of gene expression changes across human tissues.",
+        "Worked on transferQTL, a toolkit for studying tissue-specific genetic regulation of gene expression using GTEx data."
       ]
     },
     {
-      "name": "McArdle Laboratory for Cancer Research, UW--Madison",
+      "name": "McArdle Laboratory for Cancer Research, UW–Madison",
+      "mark": "mcardle",
       "position": "Undergraduate Research Assistant",
       "url": "",
       "startDate": "2022-01",
       "endDate": "2022-04",
       "summary": "Advisor: Prof. Huy Dinh",
       "highlights": [
-        "Bioinformatics analysis of somatic mutations in kidney cancer; inferred cell-type-specific GRNs from single-cell and bulk DNA methylation data"
+        "Analyzed somatic mutations in kidney cancer and inferred cell-type-specific regulatory networks from single-cell and bulk DNA methylation data."
       ]
     }
   ],
@@ -99,18 +104,8 @@
     },
     {
       "title": "Dean's List",
-      "date": "2020--2022",
-      "awarder": "University of Wisconsin--Madison"
-    },
-    {
-      "title": "Mathematical Contest in Modeling, Honorable Mention",
-      "date": "2019",
-      "awarder": "COMAP"
-    },
-    {
-      "title": "Dean's List",
-      "date": "2017--2019",
-      "awarder": "Hong Kong Baptist University"
+      "date": "2020–2022",
+      "awarder": "University of Wisconsin–Madison"
     }
   ],
   "skills": [
@@ -120,7 +115,7 @@
     },
     {
       "name": "Bioinformatics",
-      "keywords": ["Seurat", "GATK", "Samtools", "Picard", "scanpy"]
+      "keywords": ["Seurat", "GATK", "SAMtools", "Picard", "Scanpy"]
     },
     {
       "name": "Languages",

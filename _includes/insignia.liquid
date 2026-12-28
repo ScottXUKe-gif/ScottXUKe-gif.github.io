@@ -1,0 +1,22 @@
+<div class="insignia" aria-hidden="true">
+  {% if include.item.mark == 'gerstein' %}
+    <img class="gerstein" src="{{ '/assets/img/marks/gerstein.png' | relative_url }}" width="200" height="200" alt="">
+  {% elsif include.item.mark == 'krishnaswamy' %}
+    <img class="krishnaswamy-art" src="{{ '/assets/img/marks/krishnaswamy.jpeg' | relative_url }}" alt="" width="1115" height="651">
+  {% elsif include.item.mark == 'mcardle' %}
+    <span class="lab-lockup mcardle"><img src="{{ '/assets/img/marks/mcardle-crest.svg' | relative_url }}" alt=""><span>McArdle<br>Laboratory</span></span>
+  {% elsif include.item.mark == 'yale-cs' or include.item.mark == 'ysph.svg' %}
+    <span class="yale-unit">
+      <img src="{{ '/assets/img/marks/yale.svg' | relative_url }}" alt="">
+      {% if include.item.mark == 'yale-cs' %}Computer Science{% else %}School of Public Health{% endif %}
+    </span>
+  {% elsif include.item.mark contains '.' %}
+    <img src="{{ include.item.mark | prepend: '/assets/img/marks/' | relative_url }}" alt="" width="150" height="54">
+    {% if include.item.venue_mark %}<img src="{{ include.item.venue_mark | prepend: '/assets/img/marks/' | relative_url }}" alt="" width="120" height="26">{% endif %}
+  {% else %}
+    <span class="{{ include.item.mark | slugify }}">{{ include.item.mark }}</span>
+  {% endif %}
+  {% if include.item.publisher_mark %}
+    <img class="publisher-mark" src="{{ include.item.publisher_mark | prepend: '/assets/img/marks/' | relative_url }}" alt="">
+  {% endif %}
+</div>

@@ -1,0 +1,37 @@
+---
+---
+{% for field in site.data.research %}
+  {% assign project = field.projects | where: 'paper', entry.key | first %}
+  {% if project %}{% assign topic = field %}{% break %}{% endif %}
+{% endfor %}
+<article class="row paper" id="{{ entry.key }}" data-topic="{{ topic.id }}">
+  <div class="paper-venue">
+    {% assign announcement = site.news | where: 'paper', entry.key | first %}
+    {% if page.url == '/publications/' and announcement.mark %}
+      {% include insignia.liquid item=announcement %}
+    {% endif %}
+    {% if page.url == '/publications/' %}<div>{% endif %}
+    <h3{% if announcement.mark and entry.abbr != 'ICASSP' and entry.abbr != 'Preprint' %} class="venue-name"{% endif %}>{{ entry.abbr }}</h3><span class="paper-year">{{ entry.year }}</span>
+    {% if project %}<a class="topic" href="{{ '/research/' | relative_url }}#{{ project.id }}">{{ topic.name }}</a>{% endif %}
+    {% if page.url == '/publications/' %}</div>{% endif %}
+  </div>
+  <div>
+    <h4><a href="{% if entry.html %}{{ entry.html }}{% else %}https://arxiv.org/abs/{{ entry.arxiv }}{% endif %}">{{ entry.title }}</a></h4>
+    <p class="authors">
+      {% for author in entry.author_array %}
+        {%- assign surname = author.last | remove: '*' | remove: '†' -%}
+        {%- if surname == 'Xu' and author.first == 'Ke' -%}<strong>Ke Xu</strong>{%- else -%}{{ author.first }} {{ surname }}{%- endif -%}
+        {%- if author.last contains '*' -%}<sup>*</sup>{%- elsif author.last contains '†' -%}<sup>†</sup>{%- endif -%}
+        {%- unless forloop.last -%}, {% endunless -%}
+      {% endfor %}
+    </p>
+    {% if page.url == '/publications/' %}
+      {% if entry.publisher == 'PMLR' and entry.html %}
+        <small><a href="{{ entry.html }}">PMLR, Vol. {{ entry.volume }}</a>{% if entry.arxiv %} · <a href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv</a>{% endif %}</small>
+      {% endif %}
+      {% if project %}<p class="finding">{{ project.insight }}</p>{% endif %}
+      {% if entry.annotation %}<small>{{ entry.annotation }}</small>{% endif %}
+      <details><summary>BibTeX</summary><pre>{{ entry.bibtex | hideCustomBibtex | escape }}</pre></details>
+    {% endif %}
+  </div>
+</article>

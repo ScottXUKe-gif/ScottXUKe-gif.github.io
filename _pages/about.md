@@ -1,24 +1,49 @@
 ---
-layout: about
-title: about
+layout: profile
+title: Representation Learning and Generalization
+nav_label: Overview
+nav: true
+nav_order: 1
 permalink: /
-subtitle: PhD Student in Computer Science, <a href='https://cpsc.yale.edu/'>Yale University</a>
-
-profile:
-  align: right
-  image: prof_pic.jpg
-  image_circular: false # crops the image to make it circular
-  more_info: >
-    <p>k.xu [at] yale [dot] edu</p>
-    <p>Department of Computer Science</p>
-    <p>Yale University</p>
-    <p>New Haven, CT</p>
-
-news: true # includes a list of news items
-selected_papers: true # includes a list of papers marked as "selected={true}"
-social: true # includes social icons at the bottom of the page
 ---
-
-I am a PhD student in Computer Science at Yale University, co-advised by [Prof. Mark Gerstein](https://www.gersteinlab.org/) and [Prof. Smita Krishnaswamy](https://krishnaswamylab.org/). I received my MPH in Biostatistics from Yale and my BS in Mathematics from the University of Wisconsin--Madison.
-
-My research centers on **machine learning and statistical methods for sequential and dynamical data**, spanning methods, theory, and applications. On the *methods* side, I work with continuous-time generative models (flow matching, neural ODEs/SDEs, diffusion models), sequence models (transformers, state-space models), optimal transport, and multi-agent systems. On the *theory* side, I am interested in the statistical and approximation-theoretic foundations of these models, particularly under irregular or sparse observation regimes. On the *applications* side, I work primarily in **computational biology and medicine**: multi-omics time-series, single-cell genomics, cellular interaction dynamics, and longitudinal medical imaging.
+<section class="intro">
+  <img class="plate" src="{{ '/assets/img/trajectories.webp' | relative_url }}" alt="" fetchpriority="high">
+  <div class="cover">
+    <p class="label">Ke Xu · PhD student in Computer Science at Yale</p>
+    <h1>How models<br><em>generalize</em></h1>
+    <p class="lead">I study how the geometry of learned representations shapes what models can predict. My work spans dynamical systems and language models.</p>
+    <div class="links"><a href="#profile">About me</a><a href="#research">Research</a><a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Google Scholar</a></div>
+  </div>
+</section>
+<section class="profile-spread" id="profile">
+  <figure>
+    <img class="profile-doodle" src="{{ '/assets/img/ke-xu-doodle.png' | relative_url }}" width="1254" height="1254" alt="Hand-drawn portrait of Ke Xu">
+    <figcaption><strong>Ke Xu</strong> {{ site.contact_display }}</figcaption>
+  </figure>
+  <div>
+      <h2>Research perspective</h2>
+      <p class="lead">I study what enables models to generalize beyond their training data. Across language and dynamical systems, I explore how the structure of a model and the way we train it shape what it learns.</p>
+      <p>I studied mathematics and biostatistics before starting my PhD in Computer Science at Yale. My advisors are <a href="https://medicine.yale.edu/profile/mark-gerstein/">Mark Gerstein</a>, Albert L. Williams Professor of Biomedical Informatics, and <a href="https://engineering.yale.edu/academic-study/departments/computer-science/people/smita-krishnaswamy">Smita Krishnaswamy</a>, Professor of Computer Science and Genetics.</p>
+      <p>In small language models, we found that token embeddings can crowd into a narrow region. In our <a href="https://proceedings.mlr.press/v306/liu26dy.html">ICML 2026 paper</a>, we introduced a loss that spreads them apart. It improved performance across ten benchmarks without adding parameters.</p>
+      <p>In dynamical systems, two states can look nearly identical yet lie far apart along a trajectory. With <a href="{{ '/research/' | relative_url }}#geosinkhorn">GeoSinkhorn Flow</a>, we learn distances from a graph of observed states and use them to infer transitions between snapshots.</p>
+      <p class="meta">I also contribute to two research collaborations: the NIH’s <a href="https://www.genome.gov/Funded-Programs-Projects/Developmental-Genotype-Tissue-Expression">dGTEx</a> consortium and <a href="https://www.cancergrandchallenges.org/rewire-can">REWIRE-CAN</a>, a Cancer Grand Challenges team spanning eight institutions in three countries.</p>
+  </div>
+</section>
+<section id="research">
+  <div class="section-head"><h2>Research directions</h2><a href="{{ '/research/' | relative_url }}">All projects <i class="symbol onward" aria-hidden="true"></i></a></div>
+  <div class="contents">
+  {% for field in site.data.research %}
+    <div class="direction">
+      <h3><a href="{{ '/research/' | relative_url }}#{{ field.id }}">{{ field.name }}</a></h3>
+      <div><p>{{ field.question }}</p>
+        <div class="project-links">{% for item in field.projects %}<a href="{{ '/research/' | relative_url }}#{{ item.id }}">{{ item.name }}</a>{% endfor %}</div>
+      </div>
+    </div>
+  {% endfor %}
+  </div>
+</section>
+<section>
+  <div class="section-head"><h2>Selected publications</h2><a href="{{ '/publications/' | relative_url }}">All publications <i class="symbol onward" aria-hidden="true"></i></a></div>
+  {% bibliography --group_by none --query @*[selected=true]* %}
+</section>
+{% include collaborations.liquid %}

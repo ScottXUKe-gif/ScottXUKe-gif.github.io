@@ -1,0 +1,141 @@
+- city: New Haven
+  dgtex: [Yale University]
+  rewire: [Yale University]
+  atlantic: [22, 62]
+  coordinates: [-72.93, 41.31]
+  label: [37, 43]
+  institution: Yale University
+  people: Mark Gerstein and Smita Krishnaswamy
+  project: GeoSinkhorn Flow
+  paper: xu2026geosinkhorn
+- city: San Francisco
+  coordinates: [-122.42, 37.77]
+  label: [9, 47]
+  institution: University of California, San Francisco
+  project: ImageFlowNet
+  paper: liu2025imageflownet
+- city: Madison
+  coordinates: [-89.4, 43.07]
+  label: [18, 14]
+  institution: University of Wisconsin–Madison
+  people: Dhananjay Bhaskar
+  project: MIOFlow 2.0
+  paper: sun2026mioflow2
+- city: Birmingham
+  coordinates: [-86.8, 33.52]
+  label: [24, 52]
+  institution: University of Alabama at Birmingham
+  project: Dispersion Loss
+  paper: liu2026dispersion
+- city: Montréal
+  coordinates: [-73.57, 45.5]
+  label: [30, 10]
+  institution: Université de Montréal and Mila
+  people: Guillaume Huguet, Yanlei Zhang, Alexander Tong and Guy Wolf
+  project: MIOFlow 2.0
+  paper: sun2026mioflow2
+- city: London
+  rewire: [University College London, The Francis Crick Institute, Cancer Research Horizons]
+  atlantic: [69, 22]
+  coordinates: [-0.13, 51.51]
+  label: [54, 10]
+  institution: UCL Cancer Institute
+  people: Christopher J. Tape
+  project: GeoSinkhorn Flow
+  paper: xu2026geosinkhorn
+- city: Sydney
+  coordinates: [151.21, -33.87]
+  label: [82, 91]
+  institution: Garvan Institute of Medical Research
+  people: Christine L. Chaffer
+  project: MIOFlow 2.0
+  paper: sun2026mioflow2
+  selected: true
+- city: Utrecht
+  coordinates: [5.12, 52.09]
+  label: [60, 29]
+  atlantic: [91, 38]
+  rewire: [UMC Utrecht]
+- city: Cambridge, UK
+  coordinates: [0.12, 52.21]
+  atlantic: [83, 12]
+  rewire: [MRC Laboratory of Molecular Biology]
+- city: Cambridge, MA
+  coordinates: [-71.11, 42.37]
+  us: [91, 17]
+  atlantic: [19, 39]
+  rewire: [Broad Institute]
+  dgtex: [Broad Institute, Massachusetts Institute of Technology]
+- city: New York
+  coordinates: [-74, 40.71]
+  us: [91, 38]
+  atlantic: [10, 78]
+  rewire: [Memorial Sloan Kettering Cancer Center]
+  dgtex: [New York Genome Center]
+- city: Philadelphia
+  coordinates: [-75.17, 39.95]
+  us: [90, 52]
+  dgtex: [Children’s Hospital of Philadelphia, National Disease Research Interchange, University of Pennsylvania, Gift of Life Donor Program]
+- city: Washington, DC
+  coordinates: [-77.04, 38.91]
+  us: [84, 66]
+  dgtex: [Children’s National Medical Center]
+- city: Cincinnati
+  coordinates: [-84.51, 39.1]
+  dgtex: [Cincinnati Children’s Hospital Medical Center]
+- city: St. Petersburg
+  coordinates: [-82.64, 27.77]
+  dgtex: [Johns Hopkins All Children’s Hospital]
+- city: Baltimore
+  coordinates: [-76.61, 39.29]
+  dgtex: [University of Maryland Brain and Tissue Bank]
+- city: Rochester
+  coordinates: [-77.61, 43.16]
+  us: [76, 11]
+  dgtex: [University of Rochester Medical Center]
+- city: Austin
+  coordinates: [-97.74, 30.27]
+  us: [43, 83]
+  dgtex: [Dell Children’s Medical Center at the University of Texas]
+- city: Jackson
+  coordinates: [-90.18, 32.3]
+  dgtex: [University of Mississippi Medical Center]
+- city: Oklahoma City
+  coordinates: [-97.52, 35.47]
+  us: [42, 48]
+  dgtex: [University of Oklahoma Health Sciences Center]
+- city: Orlando
+  coordinates: [-81.38, 28.54]
+  us: [81, 87]
+  dgtex: [The Nemours Foundation]
+- city: Ann Arbor
+  coordinates: [-83.74, 42.28]
+  dgtex: [C.S. Mott Children’s Hospital at the University of Michigan]
+- city: Boston
+  coordinates: [-71.06, 42.36]
+  dgtex: [Massachusetts General Hospital, Harvard Medical School]
+- city: Stanford
+  coordinates: [-122.17, 37.43]
+  us: [12, 61]
+  dgtex: [Stanford University]
+- city: Houston
+  coordinates: [-95.37, 29.76]
+  us: [58, 90]
+  dgtex: [Baylor College of Medicine, LifeGift]
+- city: Portland, OR
+  coordinates: [-122.68, 45.52]
+  us: [23, 13]
+  dgtex: [Oregon Health & Science University]
+- city: Chicago
+  coordinates: [-87.63, 41.88]
+  us: [56, 20]
+  dgtex: [University of Chicago]
+- city: Williamsville
+  coordinates: [-78.74, 42.96]
+  dgtex: [ConnectLife]
+- city: San Ramon
+  coordinates: [-121.98, 37.78]
+  dgtex: [Donor Network West]
+- city: Pittsburgh
+  coordinates: [-79.99, 40.44]
+  dgtex: [Center for Organ Recovery and Education]

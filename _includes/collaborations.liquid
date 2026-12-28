@@ -1,0 +1,37 @@
+<section id="collaborations">
+  <h2>Collaborations &amp; research networks</h2>
+  <div class="network-filters">
+    <div role="group" aria-label="Research network">
+      <button data-view="all" aria-pressed="true">All cities</button>
+      <button data-view="paper" aria-pressed="false">Coauthors</button>
+      <button data-view="dgtex" aria-pressed="false">dGTEx</button>
+      <button data-view="rewire" aria-pressed="false">Cancer Grand Challenges</button>
+    </div>
+    <select aria-label="Select a city"></select>
+  </div>
+  <div class="atlas">
+    <div class="world">
+      <img src="{{ '/assets/img/land.png' | relative_url }}" loading="lazy" width="3240" height="1344" alt="">
+      <canvas width="2160" height="896" aria-hidden="true"></canvas>
+    </div>
+    <div class="cities" role="group" aria-label="Map labels"></div>
+  </div>
+  <div class="partners" aria-live="polite">
+    {% for place in site.data.collaborations %}
+      <div data-city="{{ place.city }}"{% unless place.selected %} hidden{% endunless %}>
+        <h3>{{ place.city }}</h3>
+        {% if place.paper %}
+          <p data-group="paper"><a href="{{ '/publications/' | relative_url }}#{{ place.paper }}">{{ place.project }}</a> · {{ place.institution }}{% if place.people %} · {{ place.people }}{% endif %}</p>
+        {% endif %}
+        {% if place.dgtex %}
+          <p data-group="dgtex"><a href="https://www.genome.gov/Funded-Programs-Projects/Developmental-Genotype-Tissue-Expression">dGTEx</a> · {{ place.dgtex | join: ' · ' }}</p>
+        {% endif %}
+        {% if place.rewire %}
+          <p data-group="rewire"><a href="https://www.cancergrandchallenges.org/rewire-can">REWIRE-CAN</a> · {{ place.rewire | join: ' · ' }}</p>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+  <script type="application/json" id="city-data">{{ site.data.collaborations | jsonify }}</script>
+</section>
+<script defer src="{{ '/assets/js/collaborations.js' | relative_url }}"></script>

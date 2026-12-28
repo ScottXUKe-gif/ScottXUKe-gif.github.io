@@ -1,0 +1,77 @@
+- id: transport
+  name: Generative modeling & optimal transport
+  question: How can we infer motion when we never observe the same cell twice?
+  projects:
+    - id: geosinkhorn
+      name: GeoSinkhorn Flow
+      paper: xu2026geosinkhorn
+      method: Geometric autoencoders and conditional flow matching
+      problem: Two cells can look similar in raw measurements yet sit far apart along a biological trajectory. Matching them by straight-line distance can create shortcuts.
+      insight: We train an encoder to approximate graph diffusion distances in latent space. This lets us use Euclidean optimal transport to pair cells and learn a treatment-specific flow without rebuilding the graph for every new cell.
+      test: We trained on single drugs and held out combinations in patient-derived organoids. In a separate signaling study, we withheld an intermediate time point to test interpolation.
+    - id: mioflow
+      name: MIOFlow 2.0
+      paper: sun2026mioflow2
+      method: Neural stochastic differential equations
+      problem: A population can split into several cell fates while some subpopulations expand faster than others. A single average trajectory obscures both effects.
+      insight: We model branching with stochastic dynamics and changes in population size with a separate growth model. Spatial features let the model account for each cell’s local environment.
+- id: graphs
+  name: Graph learning & interacting systems
+  question: When does one population help predict the behavior of another?
+  projects:
+    - id: bioflow
+      name: BioFlow
+      method: Delay-aware graph attention and flow matching
+      problem: A wastewater survey tracks thousands of microbial populations over just 42 weekly samples. An association between two microbes may appear several weeks after the initial change.
+      insight: I separate positive and negative graph connections and learn a delay for each edge. Instead of querying all neighbors at the same time, the model learns which point in each neighbor’s history matters for the forecast.
+      test: A structured Gaussian prior shares information among related microbes. Centering the velocity field across taxa preserves the zero-sum constraint of log-ratio coordinates.
+    - id: staged
+      name: STAGED
+      paper: rocha2025staged
+      method: Multi-agent modeling and graph differential equations
+      problem: Changes within a cell can reflect both its own regulatory network and signals from neighboring cells. Handwritten interaction rules are difficult to specify at this scale.
+      insight: We model cells as interacting agents. Graph differential equations capture gene regulation within each cell, while message passing links cells. Sharing parameters by cell type lets the model learn common rules across many agents.
+- id: temporal
+  name: Continuous-time modeling & statistical inference
+  question: What can sparse measurements tell us about the timing and shape of change?
+  projects:
+    - id: imageflownet
+      name: ImageFlowNet
+      paper: liu2025imageflownet
+      method: Multiscale neural differential equations
+      problem: Clinical visits rarely occur at regular intervals. A forecast for a scan three months from now should differ from one a year away.
+      insight: We evolve image features at multiple spatial scales in continuous time. The model uses the actual interval between visits to forecast a future image, preserving information about both local lesions and larger anatomical structures.
+      test: We evaluated forecasts on longitudinal imaging datasets for geographic atrophy, multiple sclerosis and glioblastoma.
+    - id: chronode
+      name: chronODE
+      paper: borsari2025chronode
+      method: Parametric models of gene activity
+      problem: Thousands of genes change during development. Comparing expression levels at a few ages can obscure when each change begins or levels off.
+      insight: We fit interpretable sigmoid curves to individual molecular signals. The fitted trajectories let us compare the timing and shape of changes across genes rather than treating each age as a separate comparison.
+      test: I applied the published framework to developmental GTEx data to compare gene expression trajectories across human tissues.
+    - id: wastewatcher
+      name: WasteWatcher
+      method: Functional clustering with expectation maximization
+      problem: Microbes with very different abundance levels can follow similar seasonal patterns. We want to identify those groups without assigning a trend to each species by hand.
+      insight: I represent temporal profiles with B-splines and fit a Gaussian mixture over their coefficients. This groups microbes by smooth temporal patterns while allowing individual profiles to deviate from their group’s typical curve.
+    - id: transferqtl
+      name: transferQTL
+      method: Tissue-specific association analysis
+      problem: The same genetic variant can have different associations with gene expression across tissues.
+      insight: I worked on a toolkit for studying these associations in GTEx. Comparing them across tissues helps distinguish shared patterns of genetic regulation from tissue-specific effects.
+- id: representation
+  name: Sequence models & representation learning
+  question: How does the way a model represents its inputs affect what it can predict?
+  projects:
+    - id: cellevo
+      name: CellEvo
+      method: Transformers for cell-state prediction
+      problem: A cell’s gene expression profile contains thousands of measurements, but experiments usually provide only a few snapshots of development.
+      insight: I developed a transformer for predicting cell-state trajectories. We compare supervision from individual target profiles with an optimal transport objective that compares whole populations when one-to-one matches are uncertain.
+    - id: dispersion
+      name: Dispersion Loss
+      paper: liu2026dispersion
+      method: Representation geometry in language models
+      problem: In some small transformers, token embeddings concentrate in a narrow cone. Distillation from larger models does not reliably correct this behavior.
+      insight: We add a loss that encourages token embeddings to spread out during training. This changes the geometry of the representation without increasing the model’s parameter count.
+      test: The study reports gains across ten benchmarks.

@@ -6,14 +6,14 @@ title: blank # the website title (if blank, full name will be used instead)
 first_name: Ke
 middle_name:
 last_name: Xu
-email: k.xu@yale.edu
+contact_display: "k.xu [at] yale [dot] edu"
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  PhD student in Computer Science at Yale University.
+  Ke Xu is a computer science PhD student at Yale studying representation learning and generalization in dynamical systems and language models.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
-keywords: machine-learning, computational-biology, dynamical-systems, single-cell-genomics
+keywords: machine-learning, representation-learning, dynamical-systems, language-models, computational-biology
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
-icon: # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
+icon: ke-xu-doodle.png
 
 url: https://kexu.org # the base hostname & protocol for your site
 baseurl: # the subpath of your site, e.g. /blog/. Leave blank for root
@@ -312,7 +312,7 @@ scholar:
 
   source: /_bibliography/
   bibliography: papers.bib
-  bibliography_template: bib
+  bibliography_template: paper
   # Note: if you have latex math in your bibtex, the latex filter
   # preprocessing may conflict with MathJAX if the latter is enabled.
   # See https://github.com/alshedivat/al-folio/issues/357.

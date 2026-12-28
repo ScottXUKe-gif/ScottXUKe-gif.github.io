@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ke Xu | {{ page.title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description | strip | escape }}">
+  <meta name="google-site-verification" content="{{ site.google_site_verification }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" type="image/png" href="{{ site.icon | prepend: '/assets/img/' | relative_url | bust_file_cache }}">
+  <meta property="og:title" content="Ke Xu | {{ page.title }}">
+  <meta property="og:image" content="{{ '/assets/img/prof_pic.jpg' | absolute_url }}">
+  <script>
+    const root = document.documentElement;
+    const preference = localStorage.getItem('kx-theme');
+    if (preference) root.style.colorScheme = preference;
+  </script>
+  <link rel="stylesheet" href="{{ '/assets/css/profile.css' | relative_url }}">
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="{{ '/' | relative_url }}">Ke Xu</a>
+    <nav aria-label="Main">
+      {% assign nav_pages = site.pages | where: 'nav', true | sort: 'nav_order' %}
+      {% for item in nav_pages %}
+        <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.nav_label | default: item.title }}</a>
+      {% endfor %}
+      <button id="theme" aria-label="Toggle light and dark mode" title="Toggle light and dark mode"><i class="symbol contrast" aria-hidden="true"></i></button>
+    </nav>
+  </header>
+  <main>{{ content }}</main>
+  <footer>
+    <span>Ke Xu &nbsp; / &nbsp; {{ site.contact_display }}</span>
+    <nav aria-label="More">
+      <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Google Scholar</a>
+      <a href="https://github.com/{{ site.github_username }}">GitHub</a>
+      <a href="{{ '/news/' | relative_url }}">News</a>
+    </nav>
+  </footer>
+  <script>
+    document.querySelector('#theme').onclick = () => {
+      const scheme = root.style.colorScheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      root.style.colorScheme = scheme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('kx-theme', root.style.colorScheme);
+    };
+  </script>
+</body>
+</html>
