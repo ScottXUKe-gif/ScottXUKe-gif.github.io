@@ -11,7 +11,6 @@ description: Ke Xu’s research on representation learning, dynamical systems an
 <div class="manifold ink-sequence">
   <img src="{{ '/assets/img/manifold.png' | relative_url }}" width="1080" height="264" style="max-width:100%;max-height:100%;object-fit:cover" alt="">
 </div>
-<script defer src="{{ '/assets/js/ink.js' | relative_url | bust_file_cache }}"></script>
 <div class="research-spread">
 <nav class="index" aria-label="Research directions">
   {% for field in site.data.research %}

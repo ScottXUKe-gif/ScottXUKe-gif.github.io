@@ -19,7 +19,13 @@
 </head>
 <body>
   <header class="mast">
-    <a class="brand" href="{{ '/' | relative_url }}">Ke Xu</a>
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <span class="brand-sketch ink-sequence" aria-hidden="true">
+        <img src="{{ '/assets/img/ke-xu-doodle.png' | relative_url }}" width="46" height="46" alt="">
+      </span>
+      Ke Xu
+    </a>
+    <script defer src="{{ '/assets/js/ink.js' | relative_url | bust_file_cache }}"></script>
     <nav aria-label="Main">
       {% assign nav_pages = site.pages | where: 'nav', true | sort: 'nav_order' %}
       {% for item in nav_pages %}

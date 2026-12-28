@@ -18,10 +18,10 @@ permalink: /
 </section>
 <section class="profile-spread" id="profile">
   <figure>
-    <div class="profile-doodle ink-sequence">
-      <img src="{{ '/assets/img/ke-xu-doodle.png' | relative_url }}" width="290" height="290" style="max-width:100%;height:auto" alt="Hand-drawn portrait of Ke Xu">
+    <div class="climbing-portrait">
+      <img src="{{ '/assets/img/ke-xu-climbing.jpg' | relative_url | bust_file_cache }}" width="724" height="1086" alt="Ke Xu holding a climbing rope beside a rock face in autumn">
+      <img src="{{ '/assets/img/ke-xu-climbing.jpg' | relative_url | bust_file_cache }}" width="724" height="1086" alt="" aria-hidden="true">
     </div>
-    <script defer src="{{ '/assets/js/ink.js' | relative_url | bust_file_cache }}"></script>
     <figcaption><strong>Ke Xu</strong> {{ site.contact_display }}</figcaption>
   </figure>
   <div>

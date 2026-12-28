@@ -1,7 +1,6 @@
-(() => {
-  const frame = document.querySelector('.ink-sequence');
+document.querySelectorAll('.ink-sequence').forEach(frame => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  if (!frame || reduce.matches || !window.IntersectionObserver) return;
+  if (reduce.matches || !window.IntersectionObserver) return;
   // Keep the static image if an older stylesheet lacks the canvas overlay rules.
   if (getComputedStyle(frame).position !== 'relative') return;
   const image = frame.querySelector('img');
@@ -101,9 +100,9 @@
     if (!entries.some(e => e.intersectionRatio >= .35)) return;
     observer.disconnect();
     const canvas = document.createElement('canvas');
-    const doodle = frame.classList.contains('profile-doodle');
-    canvas.width = doodle ? 720 : 1620;
-    canvas.height = doodle ? 720 : 396;
+    const doodle = frame.classList.contains('brand-sketch');
+    canvas.width = doodle ? 184 : 1620;
+    canvas.height = doodle ? 184 : 396;
     const ctx = canvas.getContext('2d');
     if (!ctx || reduce.matches) return;
     const draw = doodle ? portrait(ctx) : manifold(ctx);
@@ -118,4 +117,4 @@
     frame.append(canvas);
   }, {threshold: .35});
   image.decode().then(() => observer.observe(frame)).catch(() => observer.disconnect());
-})();
+});
