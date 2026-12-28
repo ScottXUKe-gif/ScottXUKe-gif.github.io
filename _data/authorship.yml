@@ -1,0 +1,21 @@
+# Match names rather than positions so a reordered byline cannot move a credit.
+xu2026geosinkhorn:
+  equal: [Ke Xu, Alistair Wilkinson, Shuang Ni]
+  source: https://www.biorxiv.org/content/biorxiv/early/2026/10/22/2026.10.16.759724.full.pdf
+rocha2025staged:
+  equal: [João F. Rocha, Ke Xu, Xingzhi Sun]
+  source: https://raw.githubusercontent.com/mlresearch/v311/main/assets/rocha25a/rocha25a.pdf
+liu2025imageflownet:
+  equal: [Chen Liu, Ke Xu]
+  label: Joint first authors
+  source: https://arxiv.org/pdf/2406.14794v6
+borsari2025chronode:
+  equal: [Beatrice Borsari, Mor Frank]
+  note: The author contributions section separately credits Eve S. Wattenberg, Ke Xu and Susanna X. Liu with equal contributions.
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC12365117/
+sun2026mioflow2:
+  equal: [Xingzhi Sun, João Felipe Rocha, Brett Phelan, Dhananjay Bhaskar]
+  source: https://arxiv.org/pdf/2603.22564v2
+liu2026dispersion:
+  equal: [Chen Liu, Xingzhi Sun, Xi Xiao, Alexandre Van Tassel]
+  source: https://raw.githubusercontent.com/mlresearch/v306/main/assets/liu26dy/liu26dy.pdf

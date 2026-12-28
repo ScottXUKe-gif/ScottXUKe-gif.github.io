@@ -17,20 +17,23 @@
   </div>
   <div>
     <h4><a href="{% if entry.html %}{{ entry.html }}{% else %}https://arxiv.org/abs/{{ entry.arxiv }}{% endif %}">{{ entry.title }}</a></h4>
+    {% assign credit = site.data.authorship[entry.key] %}
     <p class="authors">
       {% for author in entry.author_array %}
-        {%- assign surname = author.last | remove: '*' | remove: '†' -%}
-        {%- if surname == 'Xu' and author.first == 'Ke' -%}<strong>Ke Xu</strong>{%- else -%}{{ author.first }} {{ surname }}{%- endif -%}
-        {%- if author.last contains '*' -%}<sup>*</sup>{%- elsif author.last contains '†' -%}<sup>†</sup>{%- endif -%}
+        {%- assign name = author.first | append: ' ' | append: author.last -%}
+        {%- if name == 'Ke Xu' -%}<strong>Ke Xu</strong>{%- else -%}{{ name | escape }}{%- endif -%}
+        {%- if credit.equal contains name -%}<sup>*</sup>{%- endif -%}
         {%- unless forloop.last -%}, {% endunless -%}
       {% endfor %}
     </p>
+    {% if credit %}
+      <small class="author-credit">* <a href="{{ credit.source }}">{{ credit.label | default: 'Equal contribution' }}</a>{% if credit.note %}. {{ credit.note }}{% endif %}</small>
+    {% endif %}
     {% if page.url == '/publications/' %}
       {% if entry.publisher == 'PMLR' and entry.html %}
         <small><a href="{{ entry.html }}">PMLR, Vol. {{ entry.volume }}</a>{% if entry.arxiv %} · <a href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv</a>{% endif %}</small>
       {% endif %}
       {% if project %}<p class="finding">{{ project.insight }}</p>{% endif %}
-      {% if entry.annotation %}<small>{{ entry.annotation }}</small>{% endif %}
       <details><summary>BibTeX</summary><pre>{{ entry.bibtex | hideCustomBibtex | escape }}</pre></details>
     {% endif %}
   </div>
