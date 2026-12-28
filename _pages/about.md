@@ -17,7 +17,10 @@ permalink: /
 </section>
 <section class="profile-spread" id="profile">
   <figure>
-    <img class="profile-doodle" src="{{ '/assets/img/ke-xu-doodle.png' | relative_url }}" width="1254" height="1254" alt="Hand-drawn portrait of Ke Xu">
+    <div class="profile-doodle ink-sequence">
+      <img src="{{ '/assets/img/ke-xu-doodle.png' | relative_url }}" width="1254" height="1254" alt="Hand-drawn portrait of Ke Xu">
+    </div>
+    <script defer src="{{ '/assets/js/ink.js' | relative_url | bust_file_cache }}"></script>
     <figcaption><strong>Ke Xu</strong> {{ site.contact_display }}</figcaption>
   </figure>
   <div>

@@ -8,7 +8,10 @@ description: Ke Xu’s research on representation learning, dynamical systems an
 ---
 <h1>Research</h1>
 <p class="lead abstract">I study how learned representations shape generalization. In dynamical systems, I use geometry and graph structure to infer trajectories from sparse observations. In language models, I explore whether spreading token embeddings apart can improve performance without adding parameters.</p>
-<img class="manifold" src="{{ '/assets/img/manifold.png' | relative_url }}" width="3240" height="792" alt="">
+<div class="manifold ink-sequence">
+  <img src="{{ '/assets/img/manifold.png' | relative_url }}" width="3240" height="792" alt="">
+</div>
+<script defer src="{{ '/assets/js/ink.js' | relative_url | bust_file_cache }}"></script>
 <div class="research-spread">
 <nav class="index" aria-label="Research directions">
   {% for field in site.data.research %}
