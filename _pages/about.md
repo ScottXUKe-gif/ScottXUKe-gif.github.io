@@ -8,6 +8,7 @@ permalink: /
 ---
 <section class="intro">
   <img class="plate" src="{{ '/assets/img/trajectories.webp' | relative_url }}" alt="" fetchpriority="high">
+  <script defer src="{{ '/assets/js/trajectories.js' | relative_url | bust_file_cache }}"></script>
   <div class="cover">
     <p class="label">Ke Xu · PhD student in Computer Science at Yale</p>
     <h1>How models<br><em>generalize</em></h1>

@@ -71,6 +71,23 @@ p + p, h4 + p, h3 + p { margin-top: 10px; }
   :root:not([style*="light"]) .plate { filter: brightness(1.08) saturate(.75) invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
 }
 :root[style*="dark"] .plate { filter: brightness(1.08) saturate(.75) invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+.intro canvas.plate { position: absolute; inset: auto 0 0; pointer-events: none; margin: 0; }
+.intro:has(canvas) img.plate { opacity: .78; }
+.flow-toggle {
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--accent);
+  font-size: 18px;
+}
+.flow-toggle:hover { color: var(--mark); }
+.flow-toggle .symbol::before { content: "\ed45"; }
+.flow-toggle.paused .symbol::before { content: "\ed46"; }
+@media print { .flow-toggle { display: none; } }
 .cover { width: min(1080px, 88%); margin: auto; padding: 70px 0; }
 .label { font-size: 15px; font-weight: 500; color: var(--accent); }
 .intro h1 { margin: 22px 0; font-size: 68px; line-height: 1.03; color: var(--accent); }
