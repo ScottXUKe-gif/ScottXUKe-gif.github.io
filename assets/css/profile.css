@@ -86,7 +86,7 @@ p + p, h4 + p, h3 + p { margin-top: 10px; }
 .profile-spread .meta { border-left: 2px solid var(--mark); padding-left: 16px; }
 .profile-spread figure { align-self: start; }
 .profile-doodle { display: block; width: min(100%, 290px); height: auto; margin: 0 auto; }
-.ink-sequence { position: relative; }
+.ink-sequence { position: relative; overflow: hidden; }
 .ink-sequence img, .ink-sequence canvas { display: block; width: 100%; height: auto; }
 .ink-sequence canvas { position: absolute; inset: 0; pointer-events: none; }
 @media screen {

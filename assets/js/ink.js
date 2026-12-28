@@ -2,6 +2,8 @@
   const frame = document.querySelector('.ink-sequence');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   if (!frame || reduce.matches || !window.IntersectionObserver) return;
+  // Keep the static image if an older stylesheet lacks the canvas overlay rules.
+  if (getComputedStyle(frame).position !== 'relative') return;
   const image = frame.querySelector('img');
   const clamp = x => Math.max(0, Math.min(1, x));
   const smooth = x => clamp(x) ** 2 * (3 - 2 * clamp(x));

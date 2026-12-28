@@ -15,7 +15,7 @@
     const preference = localStorage.getItem('kx-theme');
     if (preference) root.style.colorScheme = preference;
   </script>
-  <link rel="stylesheet" href="{{ '/assets/css/profile.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/profile.css' | relative_url | bust_file_cache }}">
 </head>
 <body>
   <header class="mast">
