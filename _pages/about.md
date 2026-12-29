@@ -13,7 +13,12 @@ permalink: /
     <p class="label">Ke Xu · PhD student in Computer Science at Yale</p>
     <h1>How models<br><em>generalize</em></h1>
     <p class="lead">I study how the geometry of learned representations shapes what models can predict. My work spans dynamical systems and language models.</p>
-    <div class="links"><a href="#profile">About me</a><a href="#research">Research</a><a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Google Scholar</a></div>
+    <div class="links">
+      <a href="#profile">About me</a>
+      <a href="#research">Research</a>
+      <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Google Scholar</a>
+      {% if site.x_username %}<a href="https://x.com/{{ site.x_username }}" title="@{{ site.x_username }}" aria-label="X (Twitter): @{{ site.x_username }}">X</a>{% endif %}
+    </div>
   </div>
 </section>
 <section class="profile-spread" id="profile">
