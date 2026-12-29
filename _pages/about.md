@@ -16,8 +16,7 @@ permalink: /
     <div class="links">
       <a href="#profile">About me</a>
       <a href="#research">Research</a>
-      <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Google Scholar</a>
-      {% if site.x_username %}<a href="https://x.com/{{ site.x_username }}" title="@{{ site.x_username }}" aria-label="X (Twitter): @{{ site.x_username }}">X</a>{% endif %}
+      {% include profile-socials.liquid %}
     </div>
   </div>
 </section>

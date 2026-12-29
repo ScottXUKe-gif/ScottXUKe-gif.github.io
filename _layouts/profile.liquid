@@ -38,9 +38,7 @@
   <footer>
     <span>Ke Xu &nbsp; / &nbsp; {{ site.contact_display }}</span>
     <nav aria-label="More">
-      <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Google Scholar</a>
-      <a href="https://github.com/{{ site.github_username }}">GitHub</a>
-      {% if site.x_username %}<a href="https://x.com/{{ site.x_username }}" title="@{{ site.x_username }}" aria-label="X (Twitter): @{{ site.x_username }}">X</a>{% endif %}
+      {% include profile-socials.liquid %}
       <a href="{{ '/news/' | relative_url }}">News</a>
     </nav>
   </footer>
